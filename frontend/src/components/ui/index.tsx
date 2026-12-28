@@ -47,7 +47,7 @@ export function Tabs<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div role="tablist" className="flex gap-1 border-b border-slate-200 overflow-x-auto">
+    <div role="tablist" className="flex gap-1 border-b border-slate-200 overflow-x-auto overflow-y-hidden">
       {tabs.map((t) => (
         <button
           key={t.value}

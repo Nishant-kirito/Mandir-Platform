@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mandir AI-to-CorelDRAW Production Platform",
-  description: "Convert customer reference photographs into parametric CAD and CorelDRAW production files.",
+  title: "Mandirs and Signs",
+  description: "Design tools for custom mandirs and storefront signs.",
 };
 
 export default function RootLayout({

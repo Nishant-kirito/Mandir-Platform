@@ -9,10 +9,14 @@
     "gen:api": "openapi-typescript ../backend/openapi.json -o src/lib/api-types.ts"
   },
   "dependencies": {
+    "harfbuzzjs": "^1.6.4",
     "next": "^16.4.6",
+    "onnxruntime-web": "^1.31.1",
+    "paper": "^0.17.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "three": "^0.170.0"
+    "three": "^0.170.0",
+    "woff2-encoder": "^2.0.0"
   },
   "devDependencies": {
     "@types/node": "^20",
