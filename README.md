@@ -125,6 +125,11 @@ frontend/
 docker-compose.yml
 ```
 
+## Web pages
+The frontend opens on a chooser: **`/mandirs`** (Mandir Studio, everything described above) and **`/signs`** (Sign Studio).
+
+Sign Studio runs entirely in the browser; it does not need the backend. Mark a rectangle on a storefront photo, enter its real size, add text (a self-hosted library of about 300 open fonts, or an uploaded TTF/OTF), a logo, or a sign rebuilt from a photo of it, and print a one-page proof with day and night mockups and a dimensioned drawing. The proof page also gives workshop files: the letter faces as real-size SVG and DXF outlines (text converted, overlaps joined). Words in the picture are read in the browser (PaddleOCR models, about 20 MB in `public/sign-reader`, refreshed with `node scripts/fetch-sign-reader.mjs`), and library fonts are fitted over the photo to find the letters, camera angle and closest font, so glow and shadows are not traced. Pictures (PNG/JPG) are straightened and rebuilt as shapes, never placed as they are; tilted SVG logos are straightened. Code: `frontend/src/lib/signs/` (wall geometry, artwork, rendering), `frontend/src/components/signs/`, `frontend/src/app/signs/`. Signs and uploaded fonts are not saved between visits. The font library is refreshed with `node scripts/fetch-sign-fonts.mjs` (licences: `public/sign-fonts/LICENSES.txt`).
+
 ## Running locally
 
 ### Backend

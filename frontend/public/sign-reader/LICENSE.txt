@@ -1,0 +1,5 @@
+Text detection and recognition models from PaddleOCR (PP-OCRv5 mobile), Copyright PaddlePaddle Authors.
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Source: https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx
+        https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec_onnx
+        https://huggingface.co/PaddlePaddle/devanagari_PP-OCRv5_mobile_rec_onnx

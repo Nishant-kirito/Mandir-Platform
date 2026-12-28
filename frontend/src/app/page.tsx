@@ -1,71 +1,56 @@
-"use client";
-import { ProcessingView } from "@/components/ProcessingView";
-import { SupplierProfile } from "@/components/SupplierProfile";
-import { openSupplierProfile } from "@/lib/shop";
-import { Alert, Button, Card } from "@/components/ui";
-import { UnitToggle } from "@/components/UnitToggle";
-import { UploadView } from "@/components/UploadView";
-import { Workspace } from "@/components/Workspace";
-import { useJob } from "@/hooks/useJob";
+import Link from "next/link";
 
-const STEPS = ["Upload", "Review", "Preview", "Quote", "Export"];
+const STUDIOS = [
+  {
+    href: "/mandirs",
+    name: "Mandirs",
+    text: "Turn a photo of a mandir into an editable design, cut list, quote and CNC files.",
+    needs: "Needs the production server running",
+    art: (
+      <svg viewBox="0 0 120 80" className="h-28 w-full" aria-hidden>
+        <path d="M60 8c10 10 20 14 24 24H36c4-10 14-14 24-24z" fill="#d97706" />
+        <path d="M28 32h64v6H28zM32 38h7v26h-7zM81 38h7v26h-7zM24 64h72v8H24z" fill="#92400e" />
+        <path d="M46 64V50a14 14 0 0 1 28 0v14z" fill="#fcd34d" />
+      </svg>
+    ),
+  },
+  {
+    href: "/signs",
+    name: "Signs",
+    text: "Place a true-to-size sign on a storefront photo, see it day and night, and print a customer proof.",
+    needs: "Works in the browser",
+    art: (
+      <svg viewBox="0 0 120 80" className="h-28 w-full" aria-hidden>
+        <path d="M18 12h84v24H18z" fill="#1e293b" />
+        <text x="60" y="30" textAnchor="middle" fontSize="17" fontWeight="800" fill="#fcd34d" letterSpacing="2">OPEN</text>
+        <path d="M22 40h76v32H22z" fill="#cbd5e1" />
+        <path d="M28 46h22v26H28zM70 46h22v26H70z" fill="#94a3b8" />
+        <path d="M53 46h14v26H53z" fill="#475569" />
+      </svg>
+    ),
+  },
+];
 
 export default function Home() {
-  const { job, error, busy, submit, setJob, reset } = useJob();
-  const finished = job?.status === "succeeded" && job.result ? { ...job, result: job.result } : null;
-  const step = finished ? 1 : job ? 0 : 0;
-
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-200">
-        <div className="max-w-[1500px] mx-auto px-6 h-16 flex items-center gap-6">
-          <div className="flex items-center gap-2.5">
-            <svg viewBox="0 0 32 32" className="w-8 h-8" aria-hidden>
-              <rect width="32" height="32" rx="8" fill="#d97706" />
-              <path d="M16 6l7 6H9l7-6zM10 13h12v13H10zM14 18h4v8h-4z" fill="#fff" />
-            </svg>
-            <span className="font-semibold text-lg tracking-tight">Mandir Studio</span>
-          </div>
-          <ol className="hidden md:flex items-center gap-2 text-sm">
-            {STEPS.map((s, i) => (
-              <li key={s} className="flex items-center gap-2">
-                <span
-                  className={`w-6 h-6 rounded-full text-xs flex items-center justify-center font-semibold ${
-                    i < step || finished ? "bg-amber-600 text-white" : i === step ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-400"
-                  }`}
-                >
-                  {i + 1}
-                </span>
-                <span className={finished || i === step ? "text-slate-700" : "text-slate-400"}>{s}</span>
-                {i < STEPS.length - 1 && <span className="w-8 h-px bg-slate-200" />}
-              </li>
-            ))}
-          </ol>
-          <span className="flex-1" />
-          <UnitToggle />
-          <Button size="sm" variant="ghost" onClick={() => openSupplierProfile()}>Supplier profile</Button>
-          {job && (
-            <Button size="sm" onClick={() => (finished && !confirm("Start a new project? Unsaved changes will be lost.") ? null : reset())}>
-              + New project
-            </Button>
-          )}
+    <main className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center px-6 py-12">
+      <div className="w-full max-w-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-center">What are you making?</h1>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          {STUDIOS.map((s) => (
+            <Link
+              key={s.href}
+              href={s.href}
+              className="block rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-amber-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-600"
+            >
+              {s.art}
+              <h2 className="mt-6 text-xl font-semibold">{s.name}</h2>
+              <p className="mt-2 text-slate-600">{s.text}</p>
+              <p className="mt-4 text-xs text-slate-500">{s.needs}</p>
+            </Link>
+          ))}
         </div>
-      </header>
-
-      <main className="max-w-[1500px] mx-auto px-6 py-10">
-        {!job && <UploadView busy={busy} error={error} onSubmit={submit} />}
-        {job && (job.status === "queued" || job.status === "running") && <ProcessingView job={job} />}
-        {job?.status === "failed" && (
-          <Card className="max-w-lg mx-auto p-8 text-center space-y-4">
-            <h2 className="text-xl font-semibold">We couldn’t process this photo</h2>
-            <Alert>{job.error}</Alert>
-            <Button variant="primary" onClick={reset}>Try another photo</Button>
-          </Card>
-        )}
-        {job && error && job.status !== "failed" && !finished && <div className="max-w-lg mx-auto mt-4"><Alert>{error}</Alert></div>}
-        {finished && <Workspace job={finished} onSaved={setJob} />}
-      </main>
-      <SupplierProfile />
-    </div>
+      </div>
+    </main>
   );
 }
