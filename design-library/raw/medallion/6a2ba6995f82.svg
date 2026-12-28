@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="1001"
+   height="601"
+   version="1.1"
+   id="svg8"
+   sodipodi:docname="66.svg"
+   inkscape:version="0.92.2 (5c3e80d, 2017-08-06)">
+  <metadata
+     id="metadata14">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs12" />
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="1920"
+     inkscape:window-height="1057"
+     id="namedview10"
+     showgrid="false"
+     inkscape:zoom="0.78535773"
+     inkscape:cx="190.9515"
+     inkscape:cy="343.85672"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg8" />
+  <rect
+     style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:57.27240372;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect853"
+     width="1000"
+     height="270"
+     x="0.5"
+     y="165.5" />
+  <circle
+     style="fill:#000000;stroke:none"
+     id="circle857"
+     r="300"
+     cy="300.5"
+     cx="500.50003" />
+  <rect
+     style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:54.55651093;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect891"
+     width="980"
+     height="250"
+     x="10.500002"
+     y="175.5" />
+  <circle
+     r="290"
+     style="fill:#ffffff;stroke:none;stroke-width:0.9666667"
+     id="circle911"
+     cy="300.5"
+     cx="500.50003" />
+  <circle
+     id="circle931"
+     style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:1.14999998"
+     cx="500.5"
+     cy="300.5"
+     r="230" />
+  <circle
+     id="circle933"
+     style="fill:#d21034;fill-opacity:1;stroke:none;stroke-width:1.55000007"
+     cx="500.5"
+     cy="300.5"
+     r="155" />
+</svg>

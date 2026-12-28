@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   version="1.1"
+   width="2400"
+   height="1600"
+   viewBox="0 0 2400 1600"
+   id="svg9"
+   sodipodi:docname="Confederated_Republic_of_Altai_(1921-1922) alt.svg"
+   inkscape:version="0.92.2 (5c3e80d, 2017-08-06)"
+   inkscape:export-filename="C:\Users\User\Downloads\Confederated Republic of Altai alternative.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96">
+  <metadata
+     id="metadata15">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs13" />
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="1920"
+     inkscape:window-height="1017"
+     id="namedview11"
+     showgrid="false"
+     inkscape:zoom="0.53"
+     inkscape:cx="1200"
+     inkscape:cy="800"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg9" />
+  <path
+     style="fill:#ff0000;stroke-width:1.24031413"
+     inkscape:connector-curvature="0"
+     d="m 867.07243,1131.9341 8.7e-4,-398.90077 265.9335,-8.7e-4 -9e-4,-132.96634 H 867.0733 V 467.09893 h 398.8999 v 265.9344 h 132.9671 v -265.9344 h 132.9673 v 398.90161 l -265.9335,-8.7e-4 v 132.9672 l 265.9335,8.7e-4 v 132.96546 l -398.9008,9e-4 V 865.99967 h -132.9671 v 265.93443 z"
+     id="rect1457" />
+  <path
+     style="fill:#ffffff"
+     inkscape:connector-curvature="0"
+     d="m -1,0 h 2401 v 0 1599 0 H -1 v 0 z"
+     id="Rectángulo-4" />
+  <path
+     style="fill:#e30404;fill-rule:evenodd;stroke:none;stroke-width:25.40717125"
+     inkscape:connector-curvature="0"
+     id="path2-0-3"
+     d="m 867.07243,465.50994 v 65.1635 H 1163.4977 V 764.56421 L 867.07243,763.5613 v 368.3728 h 59.2799 V 831.29137 l 237.14537,-0.0647 v 300.64273 h 369.9091 v -67.7548 H 1227.0209 V 831.2267 h 194.9916 109.8951 V 467.09893 h -67.741 v 296.40013 l -237.1457,1.05153 V 467.09893"
+     sodipodi:nodetypes="ccccccccccccccccccccc" />
+  <path
+     style="fill:#42c6ff"
+     inkscape:connector-curvature="0"
+     d="m -1,1199.5 h 2401 v 0 400.5 0 H -1 v 0 z"
+     id="path5" />
+  <path
+     style="fill:#42c6ff"
+     inkscape:connector-curvature="0"
+     d="m -1,-2 h 2401 v 0 400.5 0 H -1 v 0 z"
+     id="path3" />
+</svg>

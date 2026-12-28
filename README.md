@@ -108,6 +108,7 @@ backend/
     design/template.py       # DesignParams → boards (mirror-exact), dimensions
     design/motifs.py         # vector motif library (+ CNC bridges); assets/om.json (OFL)
     design/patterns.py       # lattice and mandala fills
+    design/library.py        # matches photo panels to the workshop design library (design-library/index.json)
     design/recognize.py      # CLIP zero-shot motif / pattern recognition
     design/sheet.py          # dimensioned sheet SVG / DXF (inches or mm)
     design/build_model.py    # design → 3D model geometry, cut pieces, production DXF layout

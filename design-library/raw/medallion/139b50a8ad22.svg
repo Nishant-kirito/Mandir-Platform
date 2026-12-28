@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="602" height="602">
+<circle cx="301" cy="301" r="300" fill="#e70013"/>
+<circle cx="301" cy="301" r="275" fill="#fff"/>
+<circle cx="301" cy="301" r="225" fill="#e70013"/>
+<circle cx="361" cy="301" r="180" fill="#fff"/>
+<path d="M 226,301 470.217,221.649 319.283,429.393 319.283,172.607 470.217,380.351" fill="#e70013"/>
+</svg>

@@ -6,7 +6,7 @@ lit pattern is compared with every library panel's cut-outs (both stretched to t
 matter); when one matches well enough its exact vectors are placed on the board in place of the traced speckle.
 
 The index is built by scripts/build_library.py into <library>/index.json. The library directory is taken from the
-MANDIR_LIBRARY_DIR environment variable (default ~/mandir-design-library). Without an index every function here is a
+MANDIR_LIBRARY_DIR environment variable (default: design-library/ at the repo root, else ~/mandir-design-library). Without an index every function here is a
 no-op and the design falls back to the traced pockets."""
 import json
 import logging
@@ -47,8 +47,13 @@ class Entry:
     raster: Optional[np.ndarray] = field(default=None, repr=False)
 
 
+REPO_LIBRARY = Path(__file__).resolve().parents[3] / "design-library"
+
+
 def library_dir() -> Path:
-    return Path(os.environ.get("MANDIR_LIBRARY_DIR", Path.home() / "mandir-design-library"))
+    if "MANDIR_LIBRARY_DIR" in os.environ:
+        return Path(os.environ["MANDIR_LIBRARY_DIR"])
+    return REPO_LIBRARY if REPO_LIBRARY.exists() else Path.home() / "mandir-design-library"
 
 
 def mask_of(shapes: Sequence[Polygon], bounds: Tuple[float, float, float, float], n: int = RES, flip_y: bool = True) -> np.ndarray:

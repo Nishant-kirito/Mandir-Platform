@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="600" viewBox="-300,-300 600,600">
+	<circle r="300" fill="#006c3f"/>
+	<circle r="200" fill="#face00"/>
+	<circle r="150" fill="#d40000"/>
+	<g id="c">
+		<path id="t" d="M 0,-150 V 0 H 75" transform="rotate(18 0,-150)" fill="#face00"/>
+		<use xlink:href="#t" transform="scale(-1,1)"/>
+	</g>
+	<use xlink:href="#c" transform="rotate(72)"/>
+	<use xlink:href="#c" transform="rotate(144)"/>
+	<use xlink:href="#c" transform="rotate(216)"/>
+	<use xlink:href="#c" transform="rotate(288)"/>
+</svg>
