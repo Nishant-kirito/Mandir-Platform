@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+backend/output/
+backend/.env
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
+.DS_Store
+.!*
+/output/
+*.pyc
+.env
+.env.local

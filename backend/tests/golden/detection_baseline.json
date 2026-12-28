@@ -1,0 +1,30 @@
+{
+  "cabinet_om": {
+    "coverage": 0.766,
+    "generic": 0.275,
+    "ignored": 3,
+    "parts": 15,
+    "symmetry": 0.988
+  },
+  "carved_crown": {
+    "coverage": 0.949,
+    "generic": 0.373,
+    "ignored": 1,
+    "parts": 28,
+    "symmetry": 0.953
+  },
+  "feather": {
+    "coverage": 0.927,
+    "generic": 0.145,
+    "ignored": 5,
+    "parts": 40,
+    "symmetry": 0.995
+  },
+  "marble": {
+    "coverage": 0.975,
+    "generic": 0.472,
+    "ignored": 8,
+    "parts": 53,
+    "symmetry": 0.992
+  }
+}

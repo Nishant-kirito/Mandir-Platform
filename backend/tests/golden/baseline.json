@@ -1,0 +1,58 @@
+{
+  "cabinet_om": {
+    "back_is_asymmetric_flagged": true,
+    "composed_boards": 0,
+    "detail": 0.302,
+    "om_pieces_in_medallion": [
+      3,
+      3,
+      1.0
+    ],
+    "ornate_unfilled": 0,
+    "outline": 0.99,
+    "overlapping_cut_pairs": 0,
+    "parts_used": 0.491,
+    "symmetry": 1.0,
+    "unpaired": []
+  },
+  "carved_crown": {
+    "back_is_asymmetric_flagged": true,
+    "composed_boards": 2,
+    "detail": 0.366,
+    "om_pieces_in_medallion": null,
+    "ornate_unfilled": 2,
+    "outline": 0.941,
+    "overlapping_cut_pairs": 0,
+    "parts_used": 0.827,
+    "symmetry": 0.981,
+    "unpaired": []
+  },
+  "feather": {
+    "back_is_asymmetric_flagged": true,
+    "composed_boards": 0,
+    "detail": 0.477,
+    "om_pieces_in_medallion": null,
+    "ornate_unfilled": 12,
+    "outline": 0.945,
+    "overlapping_cut_pairs": 0,
+    "parts_used": 0.803,
+    "symmetry": 0.983,
+    "unpaired": []
+  },
+  "marble": {
+    "back_is_asymmetric_flagged": true,
+    "composed_boards": 7,
+    "detail": 0.301,
+    "om_pieces_in_medallion": [
+      3,
+      3,
+      1.0
+    ],
+    "ornate_unfilled": 0,
+    "outline": 0.918,
+    "overlapping_cut_pairs": 0,
+    "parts_used": 0.768,
+    "symmetry": 1.0,
+    "unpaired": []
+  }
+}

@@ -1,0 +1,5078 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mandir AI-to-CorelDRAW Production Engine",
+    "description": "SAM segmentation, calibrated contour vectorization, parametric carcass geometry and DXF/CorelDRAW export.",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/library/designs": {
+      "get": {
+        "summary": "Library Designs",
+        "description": "Workshop designs that can be cut in place of a traced pattern, nearest in proportion to `aspect` first.",
+        "operationId": "library_designs_library_designs_get",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "back_panel",
+                "jaali_strip",
+                "arch",
+                "border"
+              ],
+              "type": "string",
+              "default": "back_panel",
+              "title": "Role"
+            }
+          },
+          {
+            "name": "aspect",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMaximum": 20.0,
+                  "exclusiveMinimum": 0.05
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Aspect"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 60,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LibraryDesign"
+                  },
+                  "title": "Response Library Designs Library Designs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/library/designs/{design_id}/thumbnail": {
+      "get": {
+        "summary": "Library Thumbnail",
+        "operationId": "library_thumbnail_library_designs__design_id__thumbnail_get",
+        "parameters": [
+          {
+            "name": "design_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Design Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs": {
+      "post": {
+        "summary": "Create Job",
+        "operationId": "create_job_jobs_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_job_jobs_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobCreated"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}": {
+      "get": {
+        "summary": "Get Job",
+        "operationId": "get_job_jobs__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/design": {
+      "get": {
+        "summary": "Get Design",
+        "description": "The parametric design fitted from the photo, with the evidence behind each parameter.",
+        "operationId": "get_design_jobs__job_id__design_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesignState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update Design",
+        "description": "Save design parameters; the design then drives the DXF, 3D model, cut list and nesting (new revision).",
+        "operationId": "update_design_jobs__job_id__design_put",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesignUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/design/report": {
+      "get": {
+        "summary": "Design Report",
+        "description": "Render-compare score: how closely the saved design matches the photo, and which traced parts it did not use.",
+        "operationId": "design_report_jobs__job_id__design_report_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoreReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/design/report/overlay": {
+      "get": {
+        "summary": "Design Report Overlay",
+        "description": "The photo with the design (green), unused traced parts (red) and ignored shapes (grey) drawn over it.",
+        "operationId": "design_report_overlay_jobs__job_id__design_report_overlay_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/design/preview": {
+      "post": {
+        "summary": "Preview Design",
+        "description": "Sheet SVG for unsaved parameters, for live editing. Nothing is saved.",
+        "operationId": "preview_design_jobs__job_id__design_preview_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "units",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "in",
+                "mm"
+              ],
+              "type": "string",
+              "default": "in",
+              "title": "Units"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesignUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/design/sheet": {
+      "get": {
+        "summary": "Design Sheet",
+        "description": "Dimensioned design sheet (front elevation + flat side panels) in inches or millimetres.",
+        "operationId": "design_sheet_jobs__job_id__design_sheet_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "units",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "in",
+                "mm"
+              ],
+              "type": "string",
+              "default": "in",
+              "title": "Units"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "svg",
+                "dxf"
+              ],
+              "type": "string",
+              "default": "svg",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/source": {
+      "put": {
+        "summary": "Set Source",
+        "description": "Choose what drives the outputs: the parametric design or the traced parts.",
+        "operationId": "set_source_jobs__job_id__source_put",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/model": {
+      "get": {
+        "summary": "Get Model",
+        "description": "Calibrated geometry of the latest revision, for the dashboard's 2D drawing and 3D preview.",
+        "operationId": "get_model_jobs__job_id__model_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelGeometry"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/nesting": {
+      "post": {
+        "summary": "Plan Nesting",
+        "description": "Nest cut pieces onto stock sheets, check CNC readiness and estimate cost; writes nested_sheets.dxf.",
+        "operationId": "plan_nesting_jobs__job_id__nesting_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NestingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NestingResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/parts/merge": {
+      "post": {
+        "summary": "Merge Parts",
+        "description": "Group the given parts into one new part (not saved until PUT /parts).",
+        "operationId": "merge_parts_jobs__job_id__parts_merge_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditablePart"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/toolpaths": {
+      "post": {
+        "summary": "Toolpaths",
+        "description": "Nest, then generate CNC toolpaths and G-code per sheet and tool (gcode.zip with a setup sheet).",
+        "operationId": "toolpaths_jobs__job_id__toolpaths_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CamRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CamResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/parts/split": {
+      "post": {
+        "summary": "Split Part",
+        "description": "Cut a part along a line drawn across it (not saved until PUT /parts).",
+        "operationId": "split_part_jobs__job_id__parts_split_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SplitRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EditablePart"
+                  },
+                  "title": "Response Split Part Jobs  Job Id  Parts Split Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/parts/outline": {
+      "post": {
+        "summary": "Outline Part",
+        "description": "Preview the regularized outline of a part, e.g. after changing its shape (not saved).",
+        "operationId": "outline_part_jobs__job_id__parts_outline_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutlineRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditablePart"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/parts/segment": {
+      "post": {
+        "summary": "Segment Part",
+        "description": "Outline the part under a click (source-image pixels). Does not modify the job until parts are saved.",
+        "operationId": "segment_part_jobs__job_id__parts_segment_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PointPrompt"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditablePart"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/parts": {
+      "put": {
+        "summary": "Update Parts",
+        "description": "Save the corrected part list and regenerate the DXF, macro and preview (new revision).",
+        "operationId": "update_parts_jobs__job_id__parts_put",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartsUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}/artifacts/{name}": {
+      "get": {
+        "summary": "Download Artifact",
+        "operationId": "download_artifact_jobs__job_id__artifacts__name__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddOn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "elephant",
+              "peacock",
+              "pillar_capital",
+              "figure"
+            ],
+            "title": "Type"
+          },
+          "width_mm": {
+            "type": "number",
+            "title": "Width Mm"
+          },
+          "height_mm": {
+            "type": "number",
+            "title": "Height Mm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "width_mm",
+          "height_mm"
+        ],
+        "title": "AddOn",
+        "description": "A catalogue cast-resin / 3D-printed module: bought in, never cut from sheet, priced at a fixed casting cost."
+      },
+      "AddonLine": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "elephant",
+              "peacock",
+              "pillar_capital",
+              "figure"
+            ],
+            "title": "Type"
+          },
+          "price": {
+            "type": "number",
+            "title": "Price"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "price"
+        ],
+        "title": "AddonLine"
+      },
+      "Artifact": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "media_type": {
+            "type": "string",
+            "title": "Media Type"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "media_type",
+          "url"
+        ],
+        "title": "Artifact"
+      },
+      "BBoxMM": {
+        "properties": {
+          "min_x": {
+            "type": "number",
+            "title": "Min X"
+          },
+          "min_y": {
+            "type": "number",
+            "title": "Min Y"
+          },
+          "max_x": {
+            "type": "number",
+            "title": "Max X"
+          },
+          "max_y": {
+            "type": "number",
+            "title": "Max Y"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min_x",
+          "min_y",
+          "max_x",
+          "max_y"
+        ],
+        "title": "BBoxMM"
+      },
+      "BoardDepth": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "z_mm": {
+            "type": "number",
+            "title": "Z Mm"
+          },
+          "depth_mm": {
+            "type": "number",
+            "title": "Depth Mm"
+          },
+          "suggested_z_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Z Mm",
+            "description": "Estimated from the depth map (approximate: a monocular estimate)"
+          },
+          "suggestion_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestion Confidence"
+          },
+          "overridden": {
+            "type": "boolean",
+            "title": "Overridden",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "name",
+          "role",
+          "z_mm",
+          "depth_mm"
+        ],
+        "title": "BoardDepth",
+        "description": "Where a board stands in depth now, what the photo's depth map suggests, and whether it was set by hand."
+      },
+      "Body_create_job_jobs_post": {
+        "properties": {
+          "file": {
+            "items": {
+              "type": "string",
+              "format": "binary"
+            },
+            "type": "array",
+            "title": "File",
+            "description": "Front photo(s); several overlapping shots are stitched"
+          },
+          "side": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Side",
+            "description": "Optional side photo (depth estimate)"
+          },
+          "details": {
+            "items": {
+              "type": "string",
+              "format": "binary"
+            },
+            "type": "array",
+            "title": "Details",
+            "description": "Optional close-ups of jaali/carving",
+            "default": []
+          },
+          "width_mm": {
+            "type": "number",
+            "title": "Width Mm",
+            "default": 900.0
+          },
+          "height_mm": {
+            "type": "number",
+            "title": "Height Mm",
+            "default": 1200.0
+          },
+          "depth_mm": {
+            "type": "number",
+            "title": "Depth Mm",
+            "default": 450.0
+          },
+          "material_thickness": {
+            "type": "number",
+            "title": "Material Thickness",
+            "default": 25.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_job_jobs_post"
+      },
+      "Calibration": {
+        "properties": {
+          "subject_bbox_px": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Subject Bbox Px"
+          },
+          "mm_per_px_x": {
+            "type": "number",
+            "title": "Mm Per Px X"
+          },
+          "mm_per_px_y": {
+            "type": "number",
+            "title": "Mm Per Px Y"
+          }
+        },
+        "type": "object",
+        "required": [
+          "subject_bbox_px",
+          "mm_per_px_x",
+          "mm_per_px_y"
+        ],
+        "title": "Calibration"
+      },
+      "CamOperation": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "inside",
+              "outside",
+              "pocket"
+            ],
+            "title": "Kind"
+          },
+          "tool": {
+            "type": "string",
+            "title": "Tool"
+          },
+          "depth_mm": {
+            "type": "number",
+            "title": "Depth Mm"
+          },
+          "passes": {
+            "type": "integer",
+            "title": "Passes"
+          },
+          "paths": {
+            "type": "integer",
+            "title": "Paths"
+          },
+          "length_m": {
+            "type": "number",
+            "title": "Length M"
+          },
+          "minutes": {
+            "type": "number",
+            "title": "Minutes"
+          },
+          "file": {
+            "type": "string",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "tool",
+          "depth_mm",
+          "passes",
+          "paths",
+          "length_m",
+          "minutes",
+          "file"
+        ],
+        "title": "CamOperation"
+      },
+      "CamRequest": {
+        "properties": {
+          "nesting": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NestingRequest"
+              }
+            ],
+            "default": {
+              "sheet_width_mm": 2440.0,
+              "sheet_height_mm": 1220.0,
+              "sheet_price": 4500.0,
+              "materials": [],
+              "assignments": {},
+              "overrides": {},
+              "tool_diameter_mm": 6.0,
+              "spacing_mm": 12.0,
+              "edge_margin_mm": 10.0,
+              "allow_rotation": true,
+              "currency": "\u20b9",
+              "cnc_rate_per_hour": 1200.0,
+              "feed_rate_mm_per_min": 3000.0,
+              "carve_feed_mm_per_min": 2000.0,
+              "pass_depth_mm": 6.0,
+              "setup_minutes_per_sheet": 10.0,
+              "finish_cost_per_m2": 450.0,
+              "margin_pct": 25.0,
+              "resin_cost_per_ml": 5.0,
+              "inlay_depth_mm": 2.5,
+              "resin_waste": 1.3,
+              "inlay_labour_per_100cm2": 900.0,
+              "inlay_colour_setup": 150.0,
+              "addon_prices": {
+                "elephant": 2500.0,
+                "figure": 1500.0,
+                "peacock": 2000.0,
+                "pillar_capital": 3000.0
+              }
+            }
+          },
+          "machine": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MachineSettings"
+              }
+            ],
+            "default": {
+              "post": "grbl",
+              "spindle_rpm": 18000,
+              "safe_z_mm": 10.0,
+              "plunge_feed_mm_per_min": 800.0,
+              "breakthrough_mm": 0.5,
+              "direction": "conventional",
+              "tabs": true,
+              "tab_height_mm": 3.0,
+              "tab_width_mm": 10.0,
+              "carve_tool_diameter_mm": 3.0,
+              "carve_depth_mm": 2.0,
+              "carve_stepover": 0.4
+            }
+          }
+        },
+        "type": "object",
+        "title": "CamRequest"
+      },
+      "CamResult": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "post": {
+            "type": "string",
+            "title": "Post"
+          },
+          "sheets": {
+            "items": {
+              "$ref": "#/components/schemas/CamSheet"
+            },
+            "type": "array",
+            "title": "Sheets"
+          },
+          "minutes": {
+            "type": "number",
+            "title": "Minutes"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          },
+          "artifact": {
+            "$ref": "#/components/schemas/Artifact"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "post",
+          "sheets",
+          "minutes",
+          "artifact"
+        ],
+        "title": "CamResult"
+      },
+      "CamSheet": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "material_name": {
+            "type": "string",
+            "title": "Material Name"
+          },
+          "thickness_mm": {
+            "type": "number",
+            "title": "Thickness Mm"
+          },
+          "operations": {
+            "items": {
+              "$ref": "#/components/schemas/CamOperation"
+            },
+            "type": "array",
+            "title": "Operations"
+          },
+          "minutes": {
+            "type": "number",
+            "title": "Minutes"
+          },
+          "toolpaths": {
+            "items": {
+              "$ref": "#/components/schemas/ToolpathPreview"
+            },
+            "type": "array",
+            "title": "Toolpaths"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "material_name",
+          "thickness_mm",
+          "operations",
+          "minutes",
+          "toolpaths"
+        ],
+        "title": "CamSheet"
+      },
+      "CncCheck": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "warning",
+              "error"
+            ],
+            "title": "Level"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "title"
+        ],
+        "title": "CncCheck"
+      },
+      "CutPiece": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "width_mm": {
+            "type": "number",
+            "title": "Width Mm"
+          },
+          "height_mm": {
+            "type": "number",
+            "title": "Height Mm"
+          },
+          "outline_mm": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Outline Mm"
+          },
+          "holes_mm": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Holes Mm",
+            "default": []
+          },
+          "carving_mm": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Carving Mm",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "width_mm",
+          "height_mm",
+          "outline_mm"
+        ],
+        "title": "CutPiece",
+        "description": "A flat board as it is cut on the CNC (shelves/counter tops are width x depth, not their front edge)."
+      },
+      "DepthOverride": {
+        "properties": {
+          "z_mm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 500.0,
+                "minimum": -2000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z Mm",
+            "description": "Front face: 0 = the front plane, negative = set back from it"
+          },
+          "depth_mm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 800.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Depth Mm",
+            "description": "Extrusion thickness (the board thickness when unset)"
+          }
+        },
+        "type": "object",
+        "title": "DepthOverride",
+        "description": "A board's own placement in depth, set by hand or accepted from the estimate. Either field may be left unset."
+      },
+      "DesignComponent": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "label": {
+            "$ref": "#/components/schemas/PartLabel"
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "front",
+              "flat"
+            ],
+            "title": "View"
+          },
+          "width_mm": {
+            "type": "number",
+            "title": "Width Mm"
+          },
+          "height_mm": {
+            "type": "number",
+            "title": "Height Mm"
+          },
+          "holes": {
+            "type": "integer",
+            "title": "Holes"
+          },
+          "carving": {
+            "type": "integer",
+            "title": "Carving"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "name",
+          "role",
+          "label",
+          "view",
+          "width_mm",
+          "height_mm",
+          "holes",
+          "carving"
+        ],
+        "title": "DesignComponent"
+      },
+      "DesignParams-Input": {
+        "properties": {
+          "style": {
+            "type": "string",
+            "enum": [
+              "open_shrine",
+              "cabinet",
+              "wall_unit"
+            ],
+            "title": "Style",
+            "default": "open_shrine"
+          },
+          "finish": {
+            "type": "string",
+            "enum": [
+              "teak",
+              "sheesham",
+              "rosewood",
+              "walnut",
+              "marble"
+            ],
+            "title": "Finish",
+            "description": "Look in the 3D preview",
+            "default": "teak"
+          },
+          "width_mm": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 100.0,
+            "title": "Width Mm",
+            "default": 1500
+          },
+          "height_mm": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 100.0,
+            "title": "Height Mm",
+            "default": 2057
+          },
+          "depth_mm": {
+            "type": "number",
+            "maximum": 3000.0,
+            "exclusiveMinimum": 50.0,
+            "title": "Depth Mm",
+            "default": 450
+          },
+          "thickness_mm": {
+            "type": "number",
+            "maximum": 100.0,
+            "exclusiveMinimum": 2.0,
+            "title": "Thickness Mm",
+            "default": 18
+          },
+          "plinth_mm": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Plinth Mm",
+            "default": 100
+          },
+          "base_mm": {
+            "type": "number",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Base Mm",
+            "description": "Drawer base height (0 = no base)",
+            "default": 200
+          },
+          "drawers_across": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 0.0,
+            "title": "Drawers Across",
+            "default": 3
+          },
+          "drawers_down": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Drawers Down",
+            "default": 1
+          },
+          "counter_overhang_mm": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Counter Overhang Mm",
+            "default": 20
+          },
+          "pillar_mm": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Pillar Mm",
+            "description": "Pillar / side wall width (0 = none)",
+            "default": 76
+          },
+          "pillar_motif": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Motif"
+              }
+            ],
+            "default": "om"
+          },
+          "bay_mm": {
+            "type": "number",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Bay Mm",
+            "description": "Side bay width between pillar and back panel (0 = none)",
+            "default": 0
+          },
+          "mullion_mm": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Mullion Mm",
+            "description": "Inner pillar between each side bay and the back panel (0 = none)",
+            "default": 0
+          },
+          "back_inset_mm": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Back Inset Mm",
+            "description": "Back panel narrower by this much per side; fixed side panels splay in from the pillars to it",
+            "default": 0
+          },
+          "shelves": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Shelves",
+            "description": "Shelves in each side bay",
+            "default": 0
+          },
+          "back": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PanelDesign"
+              }
+            ],
+            "default": {
+              "pattern": "mandala",
+              "motif": "om",
+              "cols": 3,
+              "rows": 5,
+              "cut": true
+            }
+          },
+          "back_top_motif": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Motif"
+              }
+            ],
+            "description": "Small motif row above the back panel's centre (e.g. bells)",
+            "default": "none"
+          },
+          "back_library_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Back Library Id",
+            "description": "Design library panel to cut into the back panel (replaces the pattern)"
+          },
+          "depth_overrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DepthOverride"
+            },
+            "type": "object",
+            "title": "Depth Overrides",
+            "description": "Per-board depth placement, keyed by board key (see DesignState.boards)",
+            "default": {}
+          },
+          "valance": {
+            "type": "string",
+            "enum": [
+              "none",
+              "straight",
+              "arch",
+              "scalloped"
+            ],
+            "title": "Valance",
+            "default": "arch"
+          },
+          "valance_mm": {
+            "type": "number",
+            "maximum": 1500.0,
+            "minimum": 0.0,
+            "title": "Valance Mm",
+            "default": 250
+          },
+          "valance_motif": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Motif"
+              }
+            ],
+            "default": "none"
+          },
+          "canopy_mm": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Canopy Mm",
+            "description": "Top slab / cornice thickness (0 = none)",
+            "default": 0
+          },
+          "canopy_overhang_mm": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Canopy Overhang Mm",
+            "default": 0
+          },
+          "crown_tiers": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Crown Tiers",
+            "default": 3
+          },
+          "tier_mm": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 10.0,
+            "title": "Tier Mm",
+            "default": 100
+          },
+          "tier_step_mm": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Tier Step Mm",
+            "description": "Each tier steps in by this much per side",
+            "default": 40
+          },
+          "tier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PanelDesign"
+              }
+            ],
+            "default": {
+              "pattern": "grid",
+              "motif": "om",
+              "cols": 12,
+              "rows": 1,
+              "cut": true
+            }
+          },
+          "shikhar": {
+            "type": "string",
+            "enum": [
+              "none",
+              "pyramid",
+              "dome",
+              "crest"
+            ],
+            "title": "Shikhar",
+            "default": "pyramid"
+          },
+          "shikhar_mm": {
+            "type": "number",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Shikhar Mm",
+            "default": 250
+          },
+          "finials": {
+            "type": "boolean",
+            "title": "Finials",
+            "default": true
+          },
+          "side_panels": {
+            "type": "string",
+            "enum": [
+              "none",
+              "doors",
+              "fixed"
+            ],
+            "title": "Side Panels",
+            "default": "fixed"
+          },
+          "side_width_mm": {
+            "type": "number",
+            "maximum": 3000.0,
+            "minimum": 0.0,
+            "title": "Side Width Mm",
+            "default": 610
+          },
+          "side_height_mm": {
+            "type": "number",
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Side Height Mm",
+            "default": 1168
+          },
+          "side": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PanelDesign"
+              }
+            ],
+            "default": {
+              "pattern": "grid",
+              "motif": "ganesha",
+              "cols": 3,
+              "rows": 5,
+              "cut": true
+            }
+          }
+        },
+        "type": "object",
+        "title": "DesignParams",
+        "description": "Parametric mandir: every board is generated from these numbers, mirror-symmetric by construction.\n\nHeights stack bottom-up: plinth, drawer base, counter, body (pillars, back panel, valance), canopy,\ncrown tiers, shikhar. width_mm is the widest point (counter / canopy), excluding side panels."
+      },
+      "DesignParams-Output": {
+        "properties": {
+          "style": {
+            "type": "string",
+            "enum": [
+              "open_shrine",
+              "cabinet",
+              "wall_unit"
+            ],
+            "title": "Style",
+            "default": "open_shrine"
+          },
+          "finish": {
+            "type": "string",
+            "enum": [
+              "teak",
+              "sheesham",
+              "rosewood",
+              "walnut",
+              "marble"
+            ],
+            "title": "Finish",
+            "description": "Look in the 3D preview",
+            "default": "teak"
+          },
+          "width_mm": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 100.0,
+            "title": "Width Mm",
+            "default": 1500
+          },
+          "height_mm": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 100.0,
+            "title": "Height Mm",
+            "default": 2057
+          },
+          "depth_mm": {
+            "type": "number",
+            "maximum": 3000.0,
+            "exclusiveMinimum": 50.0,
+            "title": "Depth Mm",
+            "default": 450
+          },
+          "thickness_mm": {
+            "type": "number",
+            "maximum": 100.0,
+            "exclusiveMinimum": 2.0,
+            "title": "Thickness Mm",
+            "default": 18
+          },
+          "plinth_mm": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Plinth Mm",
+            "default": 100
+          },
+          "base_mm": {
+            "type": "number",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Base Mm",
+            "description": "Drawer base height (0 = no base)",
+            "default": 200
+          },
+          "drawers_across": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 0.0,
+            "title": "Drawers Across",
+            "default": 3
+          },
+          "drawers_down": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Drawers Down",
+            "default": 1
+          },
+          "counter_overhang_mm": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Counter Overhang Mm",
+            "default": 20
+          },
+          "pillar_mm": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Pillar Mm",
+            "description": "Pillar / side wall width (0 = none)",
+            "default": 76
+          },
+          "pillar_motif": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Motif"
+              }
+            ],
+            "default": "om"
+          },
+          "bay_mm": {
+            "type": "number",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Bay Mm",
+            "description": "Side bay width between pillar and back panel (0 = none)",
+            "default": 0
+          },
+          "mullion_mm": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Mullion Mm",
+            "description": "Inner pillar between each side bay and the back panel (0 = none)",
+            "default": 0
+          },
+          "back_inset_mm": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Back Inset Mm",
+            "description": "Back panel narrower by this much per side; fixed side panels splay in from the pillars to it",
+            "default": 0
+          },
+          "shelves": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Shelves",
+            "description": "Shelves in each side bay",
+            "default": 0
+          },
+          "back": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PanelDesign"
+              }
+            ],
+            "default": {
+              "pattern": "mandala",
+              "motif": "om",
+              "cols": 3,
+              "rows": 5,
+              "cut": true
+            }
+          },
+          "back_top_motif": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Motif"
+              }
+            ],
+            "description": "Small motif row above the back panel's centre (e.g. bells)",
+            "default": "none"
+          },
+          "back_library_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Back Library Id",
+            "description": "Design library panel to cut into the back panel (replaces the pattern)"
+          },
+          "depth_overrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DepthOverride"
+            },
+            "type": "object",
+            "title": "Depth Overrides",
+            "description": "Per-board depth placement, keyed by board key (see DesignState.boards)",
+            "default": {}
+          },
+          "valance": {
+            "type": "string",
+            "enum": [
+              "none",
+              "straight",
+              "arch",
+              "scalloped"
+            ],
+            "title": "Valance",
+            "default": "arch"
+          },
+          "valance_mm": {
+            "type": "number",
+            "maximum": 1500.0,
+            "minimum": 0.0,
+            "title": "Valance Mm",
+            "default": 250
+          },
+          "valance_motif": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Motif"
+              }
+            ],
+            "default": "none"
+          },
+          "canopy_mm": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Canopy Mm",
+            "description": "Top slab / cornice thickness (0 = none)",
+            "default": 0
+          },
+          "canopy_overhang_mm": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Canopy Overhang Mm",
+            "default": 0
+          },
+          "crown_tiers": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Crown Tiers",
+            "default": 3
+          },
+          "tier_mm": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 10.0,
+            "title": "Tier Mm",
+            "default": 100
+          },
+          "tier_step_mm": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Tier Step Mm",
+            "description": "Each tier steps in by this much per side",
+            "default": 40
+          },
+          "tier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PanelDesign"
+              }
+            ],
+            "default": {
+              "pattern": "grid",
+              "motif": "om",
+              "cols": 12,
+              "rows": 1,
+              "cut": true
+            }
+          },
+          "shikhar": {
+            "type": "string",
+            "enum": [
+              "none",
+              "pyramid",
+              "dome",
+              "crest"
+            ],
+            "title": "Shikhar",
+            "default": "pyramid"
+          },
+          "shikhar_mm": {
+            "type": "number",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Shikhar Mm",
+            "default": 250
+          },
+          "finials": {
+            "type": "boolean",
+            "title": "Finials",
+            "default": true
+          },
+          "side_panels": {
+            "type": "string",
+            "enum": [
+              "none",
+              "doors",
+              "fixed"
+            ],
+            "title": "Side Panels",
+            "default": "fixed"
+          },
+          "side_width_mm": {
+            "type": "number",
+            "maximum": 3000.0,
+            "minimum": 0.0,
+            "title": "Side Width Mm",
+            "default": 610
+          },
+          "side_height_mm": {
+            "type": "number",
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Side Height Mm",
+            "default": 1168
+          },
+          "side": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PanelDesign"
+              }
+            ],
+            "default": {
+              "pattern": "grid",
+              "motif": "ganesha",
+              "cols": 3,
+              "rows": 5,
+              "cut": true
+            }
+          }
+        },
+        "type": "object",
+        "title": "DesignParams",
+        "description": "Parametric mandir: every board is generated from these numbers, mirror-symmetric by construction.\n\nHeights stack bottom-up: plinth, drawer base, counter, body (pillars, back panel, valance), canopy,\ncrown tiers, shikhar. width_mm is the widest point (counter / canopy), excluding side panels."
+      },
+      "DesignState": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "params": {
+            "$ref": "#/components/schemas/DesignParams-Output"
+          },
+          "fitted": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DesignParams-Output"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Parameters as fitted from the photo, for 'reset'"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/FitEvidence"
+            },
+            "type": "array",
+            "title": "Evidence",
+            "default": []
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/DesignComponent"
+            },
+            "type": "array",
+            "title": "Components",
+            "default": []
+          },
+          "reference": {
+            "items": {
+              "$ref": "#/components/schemas/ReferencePart"
+            },
+            "type": "array",
+            "title": "Reference",
+            "default": []
+          },
+          "boards": {
+            "items": {
+              "$ref": "#/components/schemas/BoardDepth"
+            },
+            "type": "array",
+            "title": "Boards",
+            "default": []
+          },
+          "symmetry": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symmetry",
+            "description": "How mirror-symmetric the photo is (0..1)"
+          },
+          "sheet_url": {
+            "type": "string",
+            "title": "Sheet Url"
+          },
+          "overlay_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overlay Url",
+            "description": "Photo with the fitted structure drawn over it"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "params",
+          "sheet_url"
+        ],
+        "title": "DesignState"
+      },
+      "DesignUpdate": {
+        "properties": {
+          "params": {
+            "$ref": "#/components/schemas/DesignParams-Input"
+          }
+        },
+        "type": "object",
+        "required": [
+          "params"
+        ],
+        "title": "DesignUpdate"
+      },
+      "DetectedPart-Input": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Id"
+          },
+          "label": {
+            "$ref": "#/components/schemas/PartLabel"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "user"
+            ],
+            "title": "Source",
+            "default": "auto"
+          },
+          "shape": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PartShape"
+              }
+            ],
+            "default": "auto"
+          },
+          "polygon_px": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "maxItems": 2000,
+            "minItems": 3,
+            "title": "Polygon Px"
+          },
+          "traced_px": {
+            "anyOf": [
+              {
+                "items": {
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array",
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "type": "array",
+                "maxItems": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Traced Px",
+            "description": "Original detected outline, kept when the part is adjusted by hand"
+          },
+          "members": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DetectedPart-Input"
+                },
+                "type": "array",
+                "maxItems": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Members",
+            "description": "Parts this one was grouped from; ungrouping restores them"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "polygon_px"
+        ],
+        "title": "DetectedPart",
+        "description": "A part on the source photo. polygon_px is the raw traced outline (source-image pixels)."
+      },
+      "DetectedPart-Output": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Id"
+          },
+          "label": {
+            "$ref": "#/components/schemas/PartLabel"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "user"
+            ],
+            "title": "Source",
+            "default": "auto"
+          },
+          "shape": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PartShape"
+              }
+            ],
+            "default": "auto"
+          },
+          "polygon_px": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "maxItems": 2000,
+            "minItems": 3,
+            "title": "Polygon Px"
+          },
+          "traced_px": {
+            "anyOf": [
+              {
+                "items": {
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array",
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "type": "array",
+                "maxItems": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Traced Px",
+            "description": "Original detected outline, kept when the part is adjusted by hand"
+          },
+          "members": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DetectedPart-Output"
+                },
+                "type": "array",
+                "maxItems": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Members",
+            "description": "Parts this one was grouped from; ungrouping restores them"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "polygon_px"
+        ],
+        "title": "DetectedPart",
+        "description": "A part on the source photo. polygon_px is the raw traced outline (source-image pixels)."
+      },
+      "DetectedPartSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Id"
+          },
+          "label": {
+            "$ref": "#/components/schemas/PartLabel"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "user"
+            ],
+            "title": "Source",
+            "default": "auto"
+          },
+          "shape": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PartShape"
+              }
+            ],
+            "default": "auto"
+          },
+          "polygon_px": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "maxItems": 2000,
+            "minItems": 3,
+            "title": "Polygon Px"
+          },
+          "traced_px": {
+            "anyOf": [
+              {
+                "items": {
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array",
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "type": "array",
+                "maxItems": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Traced Px",
+            "description": "Original detected outline, kept when the part is adjusted by hand"
+          },
+          "members": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DetectedPart-Output"
+                },
+                "type": "array",
+                "maxItems": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Members",
+            "description": "Parts this one was grouped from; ungrouping restores them"
+          },
+          "outline_px": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Outline Px",
+            "description": "Regularized outline that will be cut, in pixels"
+          },
+          "fitted_shape": {
+            "type": "string",
+            "enum": [
+              "rectangle",
+              "ellipse",
+              "freeform",
+              "curved"
+            ],
+            "title": "Fitted Shape"
+          },
+          "cut": {
+            "type": "boolean",
+            "title": "Cut",
+            "description": "False for labels that are not cut (e.g. 'opening')"
+          },
+          "area_mm2": {
+            "type": "number",
+            "title": "Area Mm2"
+          },
+          "bbox_mm": {
+            "$ref": "#/components/schemas/BBoxMM"
+          },
+          "jaali_paths": {
+            "type": "integer",
+            "title": "Jaali Paths"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "polygon_px",
+          "outline_px",
+          "fitted_shape",
+          "cut",
+          "area_mm2",
+          "bbox_mm",
+          "jaali_paths"
+        ],
+        "title": "DetectedPartSummary"
+      },
+      "EditablePart": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Id"
+          },
+          "label": {
+            "$ref": "#/components/schemas/PartLabel"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "user"
+            ],
+            "title": "Source",
+            "default": "auto"
+          },
+          "shape": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PartShape"
+              }
+            ],
+            "default": "auto"
+          },
+          "polygon_px": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "maxItems": 2000,
+            "minItems": 3,
+            "title": "Polygon Px"
+          },
+          "traced_px": {
+            "anyOf": [
+              {
+                "items": {
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array",
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "type": "array",
+                "maxItems": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Traced Px",
+            "description": "Original detected outline, kept when the part is adjusted by hand"
+          },
+          "members": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DetectedPart-Output"
+                },
+                "type": "array",
+                "maxItems": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Members",
+            "description": "Parts this one was grouped from; ungrouping restores them"
+          },
+          "outline_px": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Outline Px",
+            "description": "Regularized outline that will be cut, in pixels"
+          },
+          "fitted_shape": {
+            "type": "string",
+            "enum": [
+              "rectangle",
+              "ellipse",
+              "freeform",
+              "curved"
+            ],
+            "title": "Fitted Shape"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "polygon_px",
+          "outline_px",
+          "fitted_shape"
+        ],
+        "title": "EditablePart"
+      },
+      "FitEvidence": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "e.g. 'depth', 'edges', 'symmetry', 'recognition', 'default'"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "confidence",
+          "source"
+        ],
+        "title": "FitEvidence",
+        "description": "What the photo analysis found, so the designer can see why each parameter was chosen."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IgnoredPart": {
+        "properties": {
+          "polygon_px": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Polygon Px"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "polygon_px",
+          "reason"
+        ],
+        "title": "IgnoredPart",
+        "description": "Something the parser traced but left out of the design, with why, so it can be checked against the photo."
+      },
+      "InlayGroup": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Pigment colour, or 'engraved only' for pockets that stay unfilled"
+          },
+          "rgb": {
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Rgb"
+          },
+          "patches": {
+            "type": "integer",
+            "title": "Patches"
+          },
+          "area_mm2": {
+            "type": "number",
+            "title": "Area Mm2"
+          },
+          "resin": {
+            "type": "boolean",
+            "title": "Resin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "rgb",
+          "patches",
+          "area_mm2",
+          "resin"
+        ],
+        "title": "InlayGroup",
+        "description": "Pockets of one colour read from the photo: CNC-pocketed, filled with pigmented resin, sanded flush."
+      },
+      "InlayLine": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "rgb": {
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Rgb"
+          },
+          "area_cm2": {
+            "type": "number",
+            "title": "Area Cm2"
+          },
+          "resin_ml": {
+            "type": "number",
+            "title": "Resin Ml"
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "rgb",
+          "area_cm2",
+          "resin_ml",
+          "cost"
+        ],
+        "title": "InlayLine"
+      },
+      "Job": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "Job"
+      },
+      "JobCreated": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "status_url": {
+            "type": "string",
+            "title": "Status Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "status_url"
+        ],
+        "title": "JobCreated"
+      },
+      "JobResult": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "parameters": {
+            "$ref": "#/components/schemas/MandirParameters"
+          },
+          "calibration": {
+            "$ref": "#/components/schemas/Calibration"
+          },
+          "image": {
+            "$ref": "#/components/schemas/SourceImage"
+          },
+          "detected_parts": {
+            "items": {
+              "$ref": "#/components/schemas/DetectedPartSummary"
+            },
+            "type": "array",
+            "title": "Detected Parts"
+          },
+          "cut_parts": {
+            "items": {
+              "$ref": "#/components/schemas/PartSummary"
+            },
+            "type": "array",
+            "title": "Cut Parts"
+          },
+          "jaali_detected": {
+            "type": "integer",
+            "title": "Jaali Detected"
+          },
+          "jaali_exported": {
+            "type": "integer",
+            "title": "Jaali Exported",
+            "description": "Cut-through jaali paths (inside jaali inserts)"
+          },
+          "carving_exported": {
+            "type": "integer",
+            "title": "Carving Exported",
+            "description": "Surface motif paths for V-carving / engraving",
+            "default": 0
+          },
+          "artifacts": {
+            "items": {
+              "$ref": "#/components/schemas/Artifact"
+            },
+            "type": "array",
+            "title": "Artifacts"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/Artifact"
+            },
+            "type": "array",
+            "title": "Photos",
+            "description": "Uploaded photos as used (stitched front, side, details)",
+            "default": []
+          },
+          "depth_estimate_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Depth Estimate Mm",
+            "description": "Depth suggested by the side photo"
+          },
+          "silhouette_px": {
+            "anyOf": [
+              {
+                "items": {
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array",
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Silhouette Px",
+            "description": "Mandir outline (background removed)"
+          },
+          "ignored_parts": {
+            "items": {
+              "$ref": "#/components/schemas/IgnoredPart"
+            },
+            "type": "array",
+            "title": "Ignored Parts",
+            "description": "Traced shapes left out of the design, each with the reason",
+            "default": []
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "design",
+              "trace"
+            ],
+            "title": "Source",
+            "description": "What the 3D model, cut list and nesting come from: the parametric design or traced parts",
+            "default": "trace"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "parameters",
+          "calibration",
+          "image",
+          "detected_parts",
+          "cut_parts",
+          "jaali_detected",
+          "jaali_exported",
+          "artifacts"
+        ],
+        "title": "JobResult"
+      },
+      "JobStatus": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "running",
+          "succeeded",
+          "failed"
+        ],
+        "title": "JobStatus"
+      },
+      "LatticeSpec": {
+        "properties": {
+          "v1_mm": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "V1 Mm"
+          },
+          "v2_mm": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "V2 Mm"
+          },
+          "holes": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Holes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "v1_mm",
+          "v2_mm",
+          "holes"
+        ],
+        "title": "LatticeSpec",
+        "description": "A periodic jaali measured from the photo: two repeat vectors (mm, y up) and one unit cell's apertures in\nlattice coordinates (u, v in 0..1). Tiled centred on each board, so the pattern stays symmetric."
+      },
+      "LibraryDesign": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "aspect": {
+            "type": "number",
+            "title": "Aspect",
+            "description": "width / height"
+          },
+          "symmetry": {
+            "type": "number",
+            "title": "Symmetry",
+            "description": "0-1 left/right mirror score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "source",
+          "aspect",
+          "symmetry"
+        ],
+        "title": "LibraryDesign"
+      },
+      "MachineSettings": {
+        "properties": {
+          "post": {
+            "type": "string",
+            "enum": [
+              "grbl",
+              "mach3"
+            ],
+            "title": "Post",
+            "description": "grbl \u2192 .nc, mach3 \u2192 .tap",
+            "default": "grbl"
+          },
+          "spindle_rpm": {
+            "type": "integer",
+            "maximum": 60000.0,
+            "minimum": 1000.0,
+            "title": "Spindle Rpm",
+            "default": 18000
+          },
+          "safe_z_mm": {
+            "type": "number",
+            "maximum": 100.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Safe Z Mm",
+            "description": "Rapid height above the material top",
+            "default": 10
+          },
+          "plunge_feed_mm_per_min": {
+            "type": "number",
+            "maximum": 20000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Plunge Feed Mm Per Min",
+            "default": 800
+          },
+          "breakthrough_mm": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Breakthrough Mm",
+            "description": "Cut this far into the spoilboard so parts release",
+            "default": 0.5
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "conventional",
+              "climb"
+            ],
+            "title": "Direction",
+            "default": "conventional"
+          },
+          "tabs": {
+            "type": "boolean",
+            "title": "Tabs",
+            "default": true
+          },
+          "tab_height_mm": {
+            "type": "number",
+            "maximum": 20.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Tab Height Mm",
+            "default": 3
+          },
+          "tab_width_mm": {
+            "type": "number",
+            "maximum": 100.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Tab Width Mm",
+            "default": 10
+          },
+          "carve_tool_diameter_mm": {
+            "type": "number",
+            "maximum": 25.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Carve Tool Diameter Mm",
+            "default": 3
+          },
+          "carve_depth_mm": {
+            "type": "number",
+            "maximum": 25.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Carve Depth Mm",
+            "default": 2
+          },
+          "carve_stepover": {
+            "type": "number",
+            "maximum": 0.9,
+            "exclusiveMinimum": 0.05,
+            "title": "Carve Stepover",
+            "description": "Pocket stepover as a fraction of the carving bit",
+            "default": 0.4
+          }
+        },
+        "type": "object",
+        "title": "MachineSettings",
+        "description": "CNC router settings for toolpaths / G-code (the cutter, feed and pass depth come from the nesting request)."
+      },
+      "MandirParameters": {
+        "properties": {
+          "width_mm": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Width Mm",
+            "default": 900.0
+          },
+          "height_mm": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Height Mm",
+            "default": 1200.0
+          },
+          "depth_mm": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Depth Mm",
+            "default": 450.0
+          },
+          "material_thickness": {
+            "type": "number",
+            "maximum": 200.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Material Thickness",
+            "default": 25.0
+          }
+        },
+        "type": "object",
+        "title": "MandirParameters"
+      },
+      "Material": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "thickness_mm": {
+            "type": "number",
+            "maximum": 100.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Thickness Mm"
+          },
+          "sheet_width_mm": {
+            "type": "number",
+            "maximum": 6000.0,
+            "exclusiveMinimum": 100.0,
+            "title": "Sheet Width Mm",
+            "default": 2440
+          },
+          "sheet_height_mm": {
+            "type": "number",
+            "maximum": 6000.0,
+            "exclusiveMinimum": 100.0,
+            "title": "Sheet Height Mm",
+            "default": 1220
+          },
+          "sheet_price": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Sheet Price"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "thickness_mm",
+          "sheet_price"
+        ],
+        "title": "Material"
+      },
+      "MaterialLine": {
+        "properties": {
+          "material_id": {
+            "type": "string",
+            "title": "Material Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "thickness_mm": {
+            "type": "number",
+            "title": "Thickness Mm"
+          },
+          "pieces": {
+            "type": "integer",
+            "title": "Pieces"
+          },
+          "sheets": {
+            "type": "integer",
+            "title": "Sheets"
+          },
+          "sheet_price": {
+            "type": "number",
+            "title": "Sheet Price"
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost"
+          },
+          "passes": {
+            "type": "integer",
+            "title": "Passes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "material_id",
+          "name",
+          "thickness_mm",
+          "pieces",
+          "sheets",
+          "sheet_price",
+          "cost",
+          "passes"
+        ],
+        "title": "MaterialLine"
+      },
+      "MergeRequest": {
+        "properties": {
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/DetectedPart-Input"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 2,
+            "title": "Parts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "parts"
+        ],
+        "title": "MergeRequest"
+      },
+      "ModelGeometry": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "parameters": {
+            "$ref": "#/components/schemas/MandirParameters"
+          },
+          "front_parts": {
+            "items": {
+              "$ref": "#/components/schemas/ModelPart"
+            },
+            "type": "array",
+            "title": "Front Parts"
+          },
+          "structural_parts": {
+            "items": {
+              "$ref": "#/components/schemas/StructuralPart"
+            },
+            "type": "array",
+            "title": "Structural Parts"
+          },
+          "jaali_mm": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Jaali Mm"
+          },
+          "carving_mm": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Carving Mm",
+            "default": []
+          },
+          "cut_pieces": {
+            "items": {
+              "$ref": "#/components/schemas/CutPiece"
+            },
+            "type": "array",
+            "title": "Cut Pieces",
+            "default": []
+          },
+          "orphan_jaali": {
+            "type": "integer",
+            "title": "Orphan Jaali",
+            "default": 0
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "design",
+              "trace"
+            ],
+            "title": "Source",
+            "default": "trace"
+          },
+          "carcass_mm": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 4,
+                "minItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carcass Mm",
+            "description": "Cabinet body extent (x0, y0, x1, y1) for the 3D carcass; None = the whole overall size"
+          },
+          "finish": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finish",
+            "description": "Suggested 3D finish (e.g. 'marble' for a white marble / Corian mandir)"
+          },
+          "addons": {
+            "items": {
+              "$ref": "#/components/schemas/AddOn"
+            },
+            "type": "array",
+            "title": "Addons",
+            "default": []
+          },
+          "inlay": {
+            "items": {
+              "$ref": "#/components/schemas/InlayGroup"
+            },
+            "type": "array",
+            "title": "Inlay",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "parameters",
+          "front_parts",
+          "structural_parts",
+          "jaali_mm"
+        ],
+        "title": "ModelGeometry",
+        "description": "Calibrated geometry for in-browser 2D/3D previews (front elevation: x right, y up, mm)."
+      },
+      "ModelPart": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "label": {
+            "$ref": "#/components/schemas/PartLabel"
+          },
+          "outline_mm": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Outline Mm"
+          },
+          "holes_mm": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Holes Mm",
+            "default": []
+          },
+          "carving_mm": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Carving Mm",
+            "default": []
+          },
+          "z_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z Mm",
+            "description": "Front face position (0 = front plane, negative = set back)"
+          },
+          "depth_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Depth Mm",
+            "description": "Extrusion depth (board thickness when not set)"
+          },
+          "hinge_x_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hinge X Mm",
+            "description": "Doors / side panels: vertical hinge line (x)"
+          },
+          "open_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Deg",
+            "description": "Doors / side panels: how far they are swung open"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "label",
+          "outline_mm"
+        ],
+        "title": "ModelPart"
+      },
+      "Motif": {
+        "type": "string",
+        "enum": [
+          "none",
+          "om",
+          "swastika",
+          "ganesha",
+          "peacock",
+          "kalash",
+          "lotus",
+          "bell"
+        ],
+        "title": "Motif"
+      },
+      "NestedSheet": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "material_id": {
+            "type": "string",
+            "title": "Material Id"
+          },
+          "material_name": {
+            "type": "string",
+            "title": "Material Name"
+          },
+          "thickness_mm": {
+            "type": "number",
+            "title": "Thickness Mm"
+          },
+          "width_mm": {
+            "type": "number",
+            "title": "Width Mm"
+          },
+          "height_mm": {
+            "type": "number",
+            "title": "Height Mm"
+          },
+          "utilisation": {
+            "type": "number",
+            "title": "Utilisation"
+          },
+          "pieces": {
+            "items": {
+              "$ref": "#/components/schemas/PlacedPiece"
+            },
+            "type": "array",
+            "title": "Pieces"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "material_id",
+          "material_name",
+          "thickness_mm",
+          "width_mm",
+          "height_mm",
+          "utilisation",
+          "pieces"
+        ],
+        "title": "NestedSheet"
+      },
+      "NestingRequest": {
+        "properties": {
+          "sheet_width_mm": {
+            "type": "number",
+            "maximum": 6000.0,
+            "exclusiveMinimum": 100.0,
+            "title": "Sheet Width Mm",
+            "default": 2440
+          },
+          "sheet_height_mm": {
+            "type": "number",
+            "maximum": 6000.0,
+            "exclusiveMinimum": 100.0,
+            "title": "Sheet Height Mm",
+            "default": 1220
+          },
+          "sheet_price": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Sheet Price",
+            "default": 4500
+          },
+          "materials": {
+            "items": {
+              "$ref": "#/components/schemas/Material"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Materials",
+            "default": []
+          },
+          "assignments": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Assignments",
+            "description": "Part label (or 'carcass') -> material id",
+            "default": {}
+          },
+          "overrides": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Overrides",
+            "description": "Cut piece name -> material id",
+            "default": {}
+          },
+          "tool_diameter_mm": {
+            "type": "number",
+            "maximum": 50.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Tool Diameter Mm",
+            "default": 6
+          },
+          "spacing_mm": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Spacing Mm",
+            "description": "Gap between parts; must fit the tool path",
+            "default": 12
+          },
+          "edge_margin_mm": {
+            "type": "number",
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Edge Margin Mm",
+            "default": 10
+          },
+          "allow_rotation": {
+            "type": "boolean",
+            "title": "Allow Rotation",
+            "default": true
+          },
+          "currency": {
+            "type": "string",
+            "maxLength": 4,
+            "title": "Currency",
+            "default": "\u20b9"
+          },
+          "cnc_rate_per_hour": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Cnc Rate Per Hour",
+            "default": 1200
+          },
+          "feed_rate_mm_per_min": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Feed Rate Mm Per Min",
+            "default": 3000
+          },
+          "carve_feed_mm_per_min": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Carve Feed Mm Per Min",
+            "description": "V-carve / engraving feed (single pass)",
+            "default": 2000
+          },
+          "pass_depth_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Pass Depth Mm",
+            "default": 6
+          },
+          "setup_minutes_per_sheet": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Setup Minutes Per Sheet",
+            "default": 10
+          },
+          "finish_cost_per_m2": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Finish Cost Per M2",
+            "default": 450
+          },
+          "margin_pct": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Margin Pct",
+            "default": 25
+          },
+          "resin_cost_per_ml": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Resin Cost Per Ml",
+            "default": 5
+          },
+          "inlay_depth_mm": {
+            "type": "number",
+            "maximum": 12.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Inlay Depth Mm",
+            "default": 2.5
+          },
+          "resin_waste": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Resin Waste",
+            "description": "Resin mixed per resin used (spillage, sanding loss)",
+            "default": 1.3
+          },
+          "inlay_labour_per_100cm2": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inlay Labour Per 100Cm2",
+            "description": "Pouring, curing and sanding, per 100 cm2 of coloured inlay",
+            "default": 900
+          },
+          "inlay_colour_setup": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inlay Colour Setup",
+            "description": "Mixing and matching each pigment colour",
+            "default": 150
+          },
+          "addon_prices": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Addon Prices",
+            "default": {
+              "elephant": 2500,
+              "peacock": 2000,
+              "pillar_capital": 3000,
+              "figure": 1500
+            }
+          }
+        },
+        "type": "object",
+        "title": "NestingRequest"
+      },
+      "NestingResult": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "request": {
+            "$ref": "#/components/schemas/NestingRequest"
+          },
+          "sheets": {
+            "items": {
+              "$ref": "#/components/schemas/NestedSheet"
+            },
+            "type": "array",
+            "title": "Sheets"
+          },
+          "oversize": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Oversize"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/CncCheck"
+            },
+            "type": "array",
+            "title": "Checks"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/Quote"
+          },
+          "artifact": {
+            "$ref": "#/components/schemas/Artifact"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "request",
+          "sheets",
+          "oversize",
+          "checks",
+          "quote",
+          "artifact"
+        ],
+        "title": "NestingResult"
+      },
+      "OutlineRequest": {
+        "properties": {
+          "part": {
+            "$ref": "#/components/schemas/DetectedPart-Input"
+          }
+        },
+        "type": "object",
+        "required": [
+          "part"
+        ],
+        "title": "OutlineRequest"
+      },
+      "PanelDesign": {
+        "properties": {
+          "pattern": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Pattern"
+              }
+            ],
+            "default": "plain"
+          },
+          "motif": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Motif"
+              }
+            ],
+            "default": "none"
+          },
+          "cols": {
+            "type": "integer",
+            "maximum": 16.0,
+            "minimum": 1.0,
+            "title": "Cols",
+            "description": "Lattice cells across",
+            "default": 3
+          },
+          "rows": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Rows",
+            "description": "Lattice cells down",
+            "default": 5
+          },
+          "cut": {
+            "type": "boolean",
+            "title": "Cut",
+            "description": "Cut through (backlit jaali); otherwise V-carved on the surface",
+            "default": true
+          },
+          "traced": {
+            "anyOf": [
+              {
+                "items": {
+                  "items": {
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "type": "array",
+                    "maxItems": 2,
+                    "minItems": 2
+                  },
+                  "type": "array"
+                },
+                "type": "array",
+                "maxItems": 3000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Traced",
+            "description": "pattern 'traced': aperture outlines, board-normalised (0..1, y up)"
+          },
+          "lattice": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LatticeSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "pattern 'lattice': the measured repeat"
+          },
+          "web_mm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50.0,
+                "minimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Web Mm",
+            "description": "Bar width between apertures (traced patterns: measured)"
+          },
+          "medallion": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Medallion",
+            "description": "Solid medallion (cx, cy, r) board-normalised (r relative to the board's shorter side); the motif sits in it"
+          }
+        },
+        "type": "object",
+        "title": "PanelDesign"
+      },
+      "PartLabel": {
+        "type": "string",
+        "enum": [
+          "crown",
+          "pillar",
+          "shelf",
+          "counter_top",
+          "drawer_front",
+          "back_panel",
+          "jaali_insert",
+          "panel",
+          "valance",
+          "scroll",
+          "border",
+          "ornament",
+          "door",
+          "opening"
+        ],
+        "title": "PartLabel"
+      },
+      "PartShape": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "rectangle",
+          "ellipse",
+          "freeform",
+          "curved",
+          "custom"
+        ],
+        "title": "PartShape"
+      },
+      "PartSummary": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "width_mm": {
+            "type": "number",
+            "title": "Width Mm"
+          },
+          "height_mm": {
+            "type": "number",
+            "title": "Height Mm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "width_mm",
+          "height_mm"
+        ],
+        "title": "PartSummary"
+      },
+      "PartsUpdate": {
+        "properties": {
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/DetectedPart-Input"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Parts"
+          },
+          "frame_px": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 4,
+                "minItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frame Px",
+            "description": "Mandir frame (x0, y0, x1, y1) on the source image that the entered width \u00d7 height refer to"
+          },
+          "parameters": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MandirParameters"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Corrected overall size / board thickness"
+          },
+          "sync_design": {
+            "type": "boolean",
+            "title": "Sync Design",
+            "description": "Also update the parametric design's pillar widths and drawer / shelf counts from these parts",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "parts"
+        ],
+        "title": "PartsUpdate"
+      },
+      "Pattern": {
+        "type": "string",
+        "enum": [
+          "plain",
+          "grid",
+          "diamond",
+          "flower",
+          "mandala",
+          "traced",
+          "lattice"
+        ],
+        "title": "Pattern"
+      },
+      "PlacedPiece": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "x_mm": {
+            "type": "number",
+            "title": "X Mm"
+          },
+          "y_mm": {
+            "type": "number",
+            "title": "Y Mm"
+          },
+          "rotated": {
+            "type": "boolean",
+            "title": "Rotated"
+          },
+          "outline_mm": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Outline Mm"
+          },
+          "holes_mm": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Holes Mm"
+          },
+          "carving_mm": {
+            "items": {
+              "items": {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Carving Mm",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "x_mm",
+          "y_mm",
+          "rotated",
+          "outline_mm",
+          "holes_mm"
+        ],
+        "title": "PlacedPiece"
+      },
+      "PointPrompt": {
+        "properties": {
+          "x": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Y"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "PointPrompt"
+      },
+      "Quote": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "materials": {
+            "items": {
+              "$ref": "#/components/schemas/MaterialLine"
+            },
+            "type": "array",
+            "title": "Materials",
+            "default": []
+          },
+          "sheets": {
+            "type": "integer",
+            "title": "Sheets"
+          },
+          "sheet_cost": {
+            "type": "number",
+            "title": "Sheet Cost"
+          },
+          "cut_length_m": {
+            "type": "number",
+            "title": "Cut Length M"
+          },
+          "passes": {
+            "type": "integer",
+            "title": "Passes"
+          },
+          "machine_minutes": {
+            "type": "number",
+            "title": "Machine Minutes"
+          },
+          "machine_cost": {
+            "type": "number",
+            "title": "Machine Cost"
+          },
+          "finish_area_m2": {
+            "type": "number",
+            "title": "Finish Area M2"
+          },
+          "finish_cost": {
+            "type": "number",
+            "title": "Finish Cost"
+          },
+          "inlay": {
+            "items": {
+              "$ref": "#/components/schemas/InlayLine"
+            },
+            "type": "array",
+            "title": "Inlay",
+            "default": []
+          },
+          "inlay_resin_ml": {
+            "type": "number",
+            "title": "Inlay Resin Ml",
+            "default": 0
+          },
+          "inlay_cost": {
+            "type": "number",
+            "title": "Inlay Cost",
+            "default": 0
+          },
+          "addons": {
+            "items": {
+              "$ref": "#/components/schemas/AddonLine"
+            },
+            "type": "array",
+            "title": "Addons",
+            "default": []
+          },
+          "addon_cost": {
+            "type": "number",
+            "title": "Addon Cost",
+            "default": 0
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal"
+          },
+          "margin": {
+            "type": "number",
+            "title": "Margin"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "currency",
+          "sheets",
+          "sheet_cost",
+          "cut_length_m",
+          "passes",
+          "machine_minutes",
+          "machine_cost",
+          "finish_area_m2",
+          "finish_cost",
+          "subtotal",
+          "margin",
+          "total"
+        ],
+        "title": "Quote"
+      },
+      "ReferencePart": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "pillar",
+              "add_on",
+              "opening"
+            ],
+            "title": "Kind"
+          },
+          "width_mm": {
+            "type": "number",
+            "title": "Width Mm"
+          },
+          "height_mm": {
+            "type": "number",
+            "title": "Height Mm"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "width_mm",
+          "height_mm",
+          "note"
+        ],
+        "title": "ReferencePart",
+        "description": "Shown for reference only, never cut from sheet: skipped pillars, deity niches, cast add-on figures."
+      },
+      "ScoreBand": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "iou": {
+            "type": "number",
+            "title": "Iou",
+            "description": "Overlap of the design with the photo's silhouette in this horizontal band (0..1)"
+          },
+          "missing": {
+            "type": "number",
+            "title": "Missing",
+            "description": "Share of the photo's silhouette in this band that the design does not cover"
+          },
+          "detail_recall": {
+            "type": "number",
+            "title": "Detail Recall",
+            "description": "Share of the photo's edges in this band that have a cut or carve line of the design beside them",
+            "default": 1.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "iou",
+          "missing"
+        ],
+        "title": "ScoreBand"
+      },
+      "ScoreReport": {
+        "properties": {
+          "silhouette_iou": {
+            "type": "number",
+            "title": "Silhouette Iou"
+          },
+          "missing_share": {
+            "type": "number",
+            "title": "Missing Share",
+            "description": "Photo silhouette the design leaves empty"
+          },
+          "extra_share": {
+            "type": "number",
+            "title": "Extra Share",
+            "description": "Design area where the photo shows nothing"
+          },
+          "bands": {
+            "items": {
+              "$ref": "#/components/schemas/ScoreBand"
+            },
+            "type": "array",
+            "title": "Bands"
+          },
+          "detail_recall": {
+            "type": "number",
+            "title": "Detail Recall",
+            "description": "Share of the photo's edges (barbs, scrolls, inlay lines) matched by a design line within a few pixels",
+            "default": 1.0
+          },
+          "detail_precision": {
+            "type": "number",
+            "title": "Detail Precision",
+            "description": "Share of the design's lines that sit on a photo edge",
+            "default": 1.0
+          },
+          "part_recall": {
+            "type": "number",
+            "title": "Part Recall",
+            "description": "Area-weighted share of the traced parts the design actually uses"
+          },
+          "parts_total": {
+            "type": "integer",
+            "title": "Parts Total"
+          },
+          "unused_parts": {
+            "items": {
+              "$ref": "#/components/schemas/UnusedPart"
+            },
+            "type": "array",
+            "title": "Unused Parts"
+          },
+          "ignored": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Ignored",
+            "description": "Traced shapes deliberately left out, by reason",
+            "default": {}
+          },
+          "summary": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Summary",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "silhouette_iou",
+          "missing_share",
+          "extra_share",
+          "bands",
+          "part_recall",
+          "parts_total",
+          "unused_parts"
+        ],
+        "title": "ScoreReport",
+        "description": "How closely the design matches the photo, measured by rendering the design back onto the photo's frame."
+      },
+      "SourceImage": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "width",
+          "height"
+        ],
+        "title": "SourceImage"
+      },
+      "SourceUpdate": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "design",
+              "trace"
+            ],
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "title": "SourceUpdate"
+      },
+      "SplitRequest": {
+        "properties": {
+          "part": {
+            "$ref": "#/components/schemas/DetectedPart-Input"
+          },
+          "line_px": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 2,
+            "title": "Line Px",
+            "description": "Cut line drawn across the part"
+          }
+        },
+        "type": "object",
+        "required": [
+          "part",
+          "line_px"
+        ],
+        "title": "SplitRequest"
+      },
+      "StructuralPart": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "width_mm": {
+            "type": "number",
+            "title": "Width Mm"
+          },
+          "height_mm": {
+            "type": "number",
+            "title": "Height Mm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "width_mm",
+          "height_mm"
+        ],
+        "title": "StructuralPart"
+      },
+      "ToolpathPreview": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "inside",
+              "outside",
+              "pocket"
+            ],
+            "title": "Kind"
+          },
+          "points": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "points"
+        ],
+        "title": "ToolpathPreview"
+      },
+      "UnusedPart": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "bbox_px": {
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Bbox Px"
+          },
+          "covered": {
+            "type": "number",
+            "title": "Covered",
+            "description": "Share of this traced part that the design covers (0..1)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "bbox_px",
+          "covered"
+        ],
+        "title": "UnusedPart"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
